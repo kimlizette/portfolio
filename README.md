@@ -1,21 +1,19 @@
-# Mi portafolio de habilidades TECNOLOCHICAS PRO
+# Kim Lizette Salinas — Portfolio
 
-El presente proyecto es un portafolio desarrollado para poner en práctica las habilidades obtenidas dentro del bootcamp de desarrollo frontend de Tecnolochicas PRO.
+Personal portfolio website showcasing my work as an **Applied AI & Backend Software Engineer** and **Technical Solution Architect** (MSc in AI & Data Science, Distinction).
 
-Fue desarrollado con HTML, CSS y JS con el uso del framework de UI, Bootstrap utilizando además bibliotecas externas.
+Built with HTML, CSS, JavaScript, and Bootstrap, the site is fully responsive across desktop and mobile devices.
 
-La página es responsiva (adaptable a diferentes tamaños de pantalla) e incluye la presentación de la autora del proyecto.
+🔗 **[Live Portfolio](https://kimlizette.netlify.app/)**
 
-[Proyecto desplegado](https://kimlizette.netlify.app)
+---
 
-## Secciones de mi sitio
+## Site Sections
+- **About Me:** Background, experience, and areas of specialisation (Applied AI, LLMs, Backend Engineering, AI Governance).
+- **Projects & Research:** Featured engineering work and MSc dissertation.
+- **Skills & Tech Stack:** Core languages, AI/ML frameworks, backend tools, and cloud/DevOps technologies.
+- **Contact:** Direct links to LinkedIn, GitHub, and email.
 
+---
 
-## Tecnología
-
-* HTML
-* CSS
-* Bootstrap
-* Javascript
-
-Desarrollado con 💜 por [Kim Salinas](https://www.linkedin.com/in/kim-lizette/) en [TECHNOLOCHICAS PRO](https://tecnolochicas.mx/).
+Built by [Kim Lizette Salinas](https://www.linkedin.com/in/kim-lizette/)
