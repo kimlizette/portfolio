@@ -81,6 +81,38 @@
             height: 100%;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
             border-radius: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #495057;
+        }
+
+        .project-highlights {
+            padding-left: 1.15rem;
+            font-size: 0.93rem;
+            color: #343a40;
+        }
+
+        .project-highlights li {
+            margin-bottom: 0.4rem;
+        }
+
+        .tech-badge {
+            background-color: #f1f3f5;
+            color: #212529;
+            border: 1px solid #dee2e6;
+            font-weight: 500;
+            font-size: 0.76rem;
         }
     </style>
 </head>
@@ -102,7 +134,7 @@
                     </li>
                     <li class="nav-item">
                         <a href="#projects" class="nav-link text-white">
-                            Thesis &amp; Projects <i class="bi bi-cpu"></i>
+                            Projects &amp; Research <i class="bi bi-cpu"></i>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -151,52 +183,125 @@
 
     <section id="projects" class="mb-5 py-3">
         <div class="container">
-            <h1 class="display-4 fw-bold text-center mb-4">Articles</h1>
-            <div class="row g-4">
-                <div class="col-md-6">
+            <h1 class="display-4 fw-bold text-center mb-4">Projects &amp; Research</h1>
+            <div class="row g-4 justify-content-center">
+                <!-- NER Redaction -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card project-card">
                         <div class="card-body d-flex flex-column">
-                            <h4 class="card-title fw-bold">MSc Dissertation: Pokémon Emerald Line Matching</h4>
-                            <p class="text-muted mb-2">University of Hull · MSc in AI &amp; Data Science (Distinction) · 2025 - 2026</p>
+                            <span class="project-eyebrow mb-1">Applied NLP &middot; Open-Source Library</span>
+                            <h4 class="card-title fw-bold">Scalable Corporate Entity Redaction (NER)</h4>
+                            <p class="text-muted small mb-2">UK GDPR &amp; DSAR Compliance &middot; PyPI Package &amp; Live Demo &middot; 2026</p>
                             <p class="card-text">
-                                Combined neural networks, genetic algorithms, and NLP with a Llama LLM to solve
-                                evolutionary line matching, reaching 99% accuracy on synthetic datasets. Hosted in a
-                                dedicated repository with its own web showcase and archived on Zenodo.
+                                End-to-end NER benchmark and installable Python library (<code>ner-redaction</code>) for
+                                detecting and pseudonymizing corporate client names (<code>ORG</code>) in unstructured
+                                text for regulatory audits.
                             </p>
-                            <div class="mt-auto d-flex flex-wrap gap-2 pt-2">
-                                <a href="https://github.com/kimlizette/pokemon_line_matching_showcase" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-dark btn-sm">
-                                    <i class="bi bi-box-arrow-up-right"></i> Dissertation Repo
-                                </a>
-                                <a href="https://kimlizette.github.io/team_builder/" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-dark btn-sm">
-                                    <i class="bi bi-box-arrow-up-right"></i> Live project
-                                </a>
-                                <a href="https://doi.org/10.5281/zenodo.24601700" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-journal-text"></i> Zenodo DOI
-                                </a>
+                            <ul class="project-highlights mb-3">
+                                <li>Benchmarked CRF, SVM, spaCy CNN, and fine-tuned <strong>DistilRoBERTa</strong> on CoNLL-2003, reaching <strong>86.6% ORG F1</strong> (88.6% overall F1) at 11.46 ms/sentence on CPU.</li>
+                                <li>Delivers consistent <code>[ORG_n]</code> masking, PII-free JSON audit logs, automated human-in-the-loop review flags, and a <code>ner-redact</code> CLI.</li>
+                                <li>Includes a privacy-first <strong>WebAssembly</strong> Transformer demo on Hugging Face Spaces where no text leaves the browser.</li>
+                            </ul>
+                            <div class="mt-auto pt-2">
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge rounded-pill tech-badge">Python</span>
+                                    <span class="badge rounded-pill tech-badge">DistilRoBERTa</span>
+                                    <span class="badge rounded-pill tech-badge">spaCy</span>
+                                    <span class="badge rounded-pill tech-badge">Transformers.js</span>
+                                    <span class="badge rounded-pill tech-badge">PyPI</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="https://huggingface.co/spaces/kimlizette/ner-redaction-demo" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-dark btn-sm">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+                                    <a href="https://github.com/kimlizette/ner_redaction" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-outline-dark btn-sm">
+                                        <i class="bi bi-github"></i> Repo
+                                    </a>
+                                    <a href="https://pypi.org/project/ner-redaction/" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-box-seam"></i> PyPI
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6">
+                <!-- MSc Dissertation + Team Builder -->
+                <div class="col-lg-4 col-md-6">
                     <div class="card project-card">
                         <div class="card-body d-flex flex-column">
-                            <h4 class="card-title fw-bold">UNIPOLI Virtual Tour</h4>
-                            <p class="text-muted mb-2">Universidad Politécnica de Durango · BSc in Telematics Engineering (First Class)</p>
+                            <span class="project-eyebrow mb-1">MSc Dissertation &middot; Full-Stack AI App</span>
+                            <h4 class="card-title fw-bold">Pok&eacute;mon Emerald Line Matching &amp; Team Builder</h4>
+                            <p class="text-muted small mb-2">University of Hull &middot; MSc in AI &amp; Data Science (Distinction) &middot; 2025 &ndash; 2026</p>
                             <p class="card-text">
-                                The article I authored delves into the key aspects of the project, outlining the development 
-                                process and the techniques employed to bring it to fruition. It provides an in-depth analysis 
-                                of the technical components of the virtual tour of my university and explains the methods 
-                                utilized to create a high-quality user experience.
+                                Dual-pipeline hybrid AI framework and interactive <strong>Team Builder</strong> web app
+                                generating optimal 6-Pok&eacute;mon counter-teams across 87 billion Hoenn combinations
+                                for all 18 Gym, Rival, and Elite Four battles&mdash;plus custom opponent teams.
                             </p>
-                            <div class="mt-auto d-flex flex-wrap gap-2 pt-2">
-                                <a href="https://itchihuahua.mx/revista_electro/2021/C-Sub13.pdf" target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-outline-secondary btn-sm">
-                                    <i class="bi bi-journal-text"></i> Article in Spanish
-                                </a>
+                            <ul class="project-highlights mb-3">
+                                <li><strong>Multi-Task Learning</strong> neural network trained on 100k synthetic matchups (<strong>0.0172</strong> win-probability MAE; <strong>100%</strong> tactical accuracy) paired with a progression-aware <strong>Genetic Algorithm</strong>.</li>
+                                <li>Combines a <strong>TF-IDF</strong> cosine-similarity item/berry recommender with <strong>LLM</strong> battle tips (Llama 3 via Ollama; Gemini 2.5 Flash in production), validated against PvPoke.</li>
+                                <li>Deployed with a <strong>React + IBM Carbon</strong> frontend on GitHub Pages and a lightweight pure-NumPy <strong>FastAPI</strong> inference service on Render.</li>
+                            </ul>
+                            <div class="mt-auto pt-2">
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge rounded-pill tech-badge">Keras &amp; NumPy</span>
+                                    <span class="badge rounded-pill tech-badge">Genetic Algorithms</span>
+                                    <span class="badge rounded-pill tech-badge">Llama 3 / Gemini</span>
+                                    <span class="badge rounded-pill tech-badge">FastAPI</span>
+                                    <span class="badge rounded-pill tech-badge">React &amp; Carbon</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="https://kimlizette.github.io/team_builder/" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-dark btn-sm">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Team Builder
+                                    </a>
+                                    <a href="https://github.com/kimlizette/pokemon_line_matching_showcase" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-outline-dark btn-sm">
+                                        <i class="bi bi-github"></i> Dissertation Showcase
+                                    </a>
+                                    <a href="https://doi.org/10.5281/zenodo.24601700" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-journal-text"></i> Zenodo DOI
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIPOLI Virtual Tour -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card project-card">
+                        <div class="card-body d-flex flex-column">
+                            <span class="project-eyebrow mb-1">Published Article &middot; BSc Research</span>
+                            <h4 class="card-title fw-bold">UNIPOLI Virtual Tour</h4>
+                            <p class="text-muted small mb-2">Universidad Polit&eacute;cnica de Durango &middot; BSc in Telematics Engineering (First Class)</p>
+                            <p class="card-text">
+                                Authored technical article detailing the architecture, development workflow, and UX
+                                techniques behind an interactive virtual tour of Universidad Polit&eacute;cnica de
+                                Durango.
+                            </p>
+                            <ul class="project-highlights mb-3">
+                                <li>Provides an in-depth breakdown of the technical components and interactive navigation pipeline used to model campus spaces.</li>
+                                <li>Explains the design and optimization methods applied to deliver a responsive, accessible user experience.</li>
+                            </ul>
+                            <div class="mt-auto pt-2">
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    <span class="badge rounded-pill tech-badge">Web Architecture</span>
+                                    <span class="badge rounded-pill tech-badge">Virtual Tour</span>
+                                    <span class="badge rounded-pill tech-badge">UX Design</span>
+                                    <span class="badge rounded-pill tech-badge">Publication</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="https://itchihuahua.mx/revista_electro/2021/C-Sub13.pdf" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-outline-secondary btn-sm">
+                                        <i class="bi bi-journal-text"></i> Article in Spanish
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -452,8 +557,7 @@
             new Typed("#typed", {
                 strings: [
                     "Kim Lizette Salinas",
-                    "Applied AI Engineer",
-                    "Technical Solution Architect"
+                    "Senior AI Engineer",
                 ],
                 typeSpeed: 50,
                 backSpeed: 25,
