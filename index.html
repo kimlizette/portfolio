@@ -508,7 +508,7 @@
            ========================================================================== */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.75rem;
         }
 
@@ -1345,7 +1345,45 @@
                         </div>
                     </article>
 
-                    <!-- Card 3: UNIPOLI Virtual Tour (Periwinkle Header) -->
+                    <!-- Card 3: Streaming Customer Analytics -->
+                    <article class="neo-card neo-card-interactive project-card">
+                        <div class="project-header bg-periwinkle">
+                            <span>Machine Learning &middot; Customer Analytics</span>
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Streaming Customer Analytics</h3>
+                            <p class="project-meta">Spend Forecasting, Churn Prediction &amp; Segmentation &middot; 5,000 Subscribers &middot; 2026</p>
+                            <p class="project-desc">
+                                End-to-end machine learning study analyzing <strong>5,000 digital streaming subscribers</strong>
+                                with leakage-free pipelines to forecast monthly revenue, detect at-risk churners early,
+                                and segment users into actionable retention personas.
+                            </p>
+                            <ul class="project-bullets">
+                                <li><strong>Spend Forecasting:</strong> Multivariate Linear Regression reached <strong>R&sup2; = 0.8861</strong> (<strong>$1.36/mo MAE</strong>), beating Random Forest and a Keras ANN while showing satisfaction explains 53.5% of spend variance vs. 1.8% for support tickets.</li>
+                                <li><strong>Churn Classification:</strong> Scaled <strong>KNN + train-only SMOTE</strong> achieved <strong>0.972 AUC-ROC</strong> and <strong>92.0% churn recall</strong> (catching 412 of 448 churners), outperforming Logistic Regression (0.896 AUC-ROC).</li>
+                                <li><strong>Customer Segmentation:</strong> <strong>K-Means (k = 4)</strong> uncovered four personas spanning a ~10&times; churn gap (7.7% to 72.7%), pinpointing <strong>Dormant VIPs</strong> (42.9% churn, ~$54/mo) as the top retention ROI target.</li>
+                            </ul>
+                            <div class="project-footer">
+                                <div class="tag-group">
+                                    <span class="tag-pill">scikit-learn</span>
+                                    <span class="tag-pill">Keras</span>
+                                    <span class="tag-pill">SMOTE</span>
+                                    <span class="tag-pill">K-Means</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://github.com/kimlizette/streaming-customer-analytics" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
+                                        <i class="bi bi-github"></i> Repo
+                                    </a>
+                                    <a href="https://github.com/kimlizette/streaming-customer-analytics/blob/main/notebooks/streaming_customer_analytics.ipynb" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
+                                        <i class="bi bi-journal-code"></i> Notebook
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: UNIPOLI Virtual Tour (Periwinkle Header) -->
                     <article class="neo-card neo-card-interactive project-card">
                         <div class="project-header bg-periwinkle">
                             <span>Published Article &middot; BSc Research</span>
