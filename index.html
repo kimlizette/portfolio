@@ -4,570 +4,1994 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kim Lizette Salinas | Applied AI & Backend Engineer</title>
+    <title>Kim Lizette Salinas | Applied AI &amp; Backend Engineer</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@latest/font/bootstrap-icons.css" />
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <!-- Google Fonts: Bricolage Grotesque (Headings), Plus Jakarta Sans (Body), JetBrains Mono (Tags/Meta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Bootstrap Icons CDN for crisp vector icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
     <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & BASE RESET
+           ========================================================================== */
+        :root {
+            --bg-cream: #FAF6F0;
+            --bg-card: #FFFFFF;
+            --ink: #141414;
+            --ink-muted: #4A4A4A;
+
+            /* Editorial Accent Palette */
+            --accent-aqua: #B3DEC1;
+            --accent-teal: #7a9d86;
+            --accent-glacier: #CBF3F0;
+            --accent-periwinkle: #C7CEEA;
+
+            /* Neubrutalist Borders & Shadows */
+            --border-width: 2px;
+            --border: var(--border-width) solid var(--ink);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --shadow-sm: 3px 3px 0 var(--ink);
+            --shadow-md: 4px 4px 0 var(--ink);
+            --shadow-lg: 6px 6px 0 var(--ink);
+
+            /* Typography */
+            --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+            --max-width: 1180px;
+            --nav-height: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            padding-top: 56px;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-cream);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        #about {
-            overflow: hidden;
-            min-height: 85vh;
-            position: relative;
+        main {
+            flex: 1;
         }
 
-        .about-bg {
-            position: absolute;
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-display);
+            margin: 0;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 0 0 1rem 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.86em;
+            background: #F3EDE3;
+            border: 1px solid #D8CFC0;
+            padding: 0.1rem 0.35rem;
+            border-radius: 5px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==========================================================================
+           2. REUSABLE NEUBRUTALIST COMPONENTS
+           ========================================================================== */
+        .neo-card {
+            background: var(--bg-card);
+            border: var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .neo-card-interactive:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .neo-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.94rem;
+            padding: 0.72rem 1.3rem;
+            border: var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .neo-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+        }
+
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .neo-btn-dark {
+            background: var(--ink);
+            color: #FFFFFF;
+        }
+
+        .neo-btn-dark:hover {
+            background: #2B2B2B;
+        }
+
+        .neo-btn-light {
+            background: var(--bg-card);
+            color: var(--ink);
+        }
+
+        .neo-btn-aqua {
+            background: var(--accent-aqua);
+            color: var(--ink);
+        }
+
+        .neo-btn-aqua:hover {
+            background: var(--accent-teal);
+        }
+
+        .neo-btn-sm {
+            font-size: 0.82rem;
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.35rem 0.75rem;
+            border: var(--border);
+            border-radius: 999px;
+            background: var(--accent-aqua);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            font-weight: 500;
+            padding: 0.25rem 0.62rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--bg-cream);
+            color: var(--ink);
+        }
+
+        .section-block {
+            padding: 3rem 0 4.25rem;
+        }
+
+        /* Tab Panel Visibility & Smooth Entrance Animation */
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.is-active {
+            display: block;
+            animation: tabFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 800;
+            margin-top: 0.65rem;
+        }
+
+        .section-subtitle {
+            color: var(--ink-muted);
+            max-width: 560px;
+            font-size: 1.02rem;
+            margin: 0.5rem 0 0 0;
+        }
+
+        /* Color Utility Classes */
+        .bg-aqua { background-color: var(--accent-aqua); }
+        .bg-glacier { background-color: var(--accent-glacier); }
+        .bg-periwinkle { background-color: var(--accent-periwinkle); }
+
+        /* ==========================================================================
+           3. STICKY TOP HEADER, ROTATING CIRCULAR SEAL & NEUBRUTALIST TAB BAR
+           ========================================================================== */
+        .navbar {
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('bg_about_me.jpg');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.35;
-            z-index: 0;
+            z-index: 1000;
+            background: var(--bg-cream);
+            border-bottom: var(--border);
+            padding: 0.6rem 0;
         }
 
-        #about .container-fluid {
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        /* Rotating Circular Seal */
+        .circle {
+            position: relative;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: var(--accent-aqua);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+
+        .circle:hover {
+            background: var(--accent-teal);
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 4.5px 4.5px 0 var(--ink);
+        }
+
+        .circle:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+        }
+
+        .circle-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+            transition: transform 0.12s linear;
+        }
+
+        .circle-text svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .circle-text text {
+            font-family: var(--font-mono);
+            font-size: 9.2px;
+            font-weight: 700;
+            fill: var(--ink);
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+        }
+
+        .circle-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--ink);
             position: relative;
             z-index: 1;
         }
 
-        #about h1 {
-            font-size: 2.75rem;
+        .tab-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 3px 2px 5px 2px;
+        }
+
+        .tab-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--font-body);
             font-weight: 700;
-            margin-bottom: 1.25rem;
-            min-height: 3.5rem;
+            font-size: 0.86rem;
+            padding: 0.5rem 0.9rem;
+            border: var(--border);
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
         }
 
-        #about p {
-            font-size: 1.1rem;
-            line-height: 1.75;
+        .tab-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0 var(--ink);
         }
 
-        .about-image {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            object-fit: cover;
+        .tab-btn:focus-visible {
+            outline: 2px dashed var(--ink);
+            outline-offset: 2px;
         }
 
-        @media (max-width: 991px) {
-            .about-image {
-                width: 170px;
-                height: 170px;
-                margin-top: 1.5rem;
+        .tab-btn[aria-selected="true"] {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .tab-btn[aria-selected="true"][data-accent="aqua"] { background: var(--accent-aqua); }
+        .tab-btn[aria-selected="true"][data-accent="glacier"] { background: var(--accent-glacier); }
+        .tab-btn[aria-selected="true"][data-accent="periwinkle"] { background: var(--accent-periwinkle); }
+
+        /* ==========================================================================
+           4. HERO / ABOUT SECTION
+           ========================================================================== */
+        .hero-section {
+            padding: 3.5rem 0 4.5rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-headline {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 800;
+            margin: 1.2rem 0 1.4rem;
+            min-height: 1.25em;
+            line-height: 1.1;
+        }
+
+        .typed-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 0.95em;
+            background: var(--ink);
+            margin-left: 4px;
+            vertical-align: -0.1em;
+            animation: blink 0.9s steps(2, start) infinite;
+        }
+
+        @keyframes blink {
+            to {
+                visibility: hidden;
             }
         }
 
-        .accordion-button:not(.collapsed) {
-            background-color: #F8F9FA;
-            color: #000000;
+        .hero-copy p {
+            font-size: 1.07rem;
+            line-height: 1.75;
+            color: #242424;
+            margin-bottom: 1.1rem;
         }
 
-        .accordion-button:focus {
-            box-shadow: none;
-            border-color: rgba(0, 0, 0, .125);
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-top: 1.75rem;
+        }
+
+        /* Clean Portrait Display (No Window Chrome) */
+        .portrait-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .portrait-frame {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            max-width: 100%;
+            border-radius: 50%;
+            border: var(--border);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-aqua);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stat-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+        }
+
+        .stat-chip {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.38rem 0.72rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--bg-card);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* ==========================================================================
+           5. PROJECTS & RESEARCH
+           ========================================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
         }
 
         .project-card {
-            height: 100%;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-            border-radius: 10px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .project-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-eyebrow {
-            font-size: 0.75rem;
+        .project-header {
+            padding: 1rem 1.25rem;
+            border-bottom: var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
             font-weight: 600;
-            letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: #495057;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
         }
 
-        .project-highlights {
-            padding-left: 1.15rem;
-            font-size: 0.93rem;
-            color: #343a40;
+        .project-body {
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .project-highlights li {
+        .project-title {
+            font-size: 1.32rem;
+            font-weight: 800;
             margin-bottom: 0.4rem;
         }
 
-        .tech-badge {
-            background-color: #f1f3f5;
-            color: #212529;
-            border: 1px solid #dee2e6;
+        .project-meta {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.9rem;
+        }
+
+        .project-desc {
+            font-size: 0.94rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .project-bullets {
+            padding-left: 1.15rem;
+            margin: 0 0 1.25rem 0;
+            font-size: 0.89rem;
+            color: #2B2B2B;
+        }
+
+        .project-bullets li {
+            margin-bottom: 0.45rem;
+        }
+
+        .project-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1.5px dashed #CFC6B8;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* ==========================================================================
+           6. PROFESSIONAL EXPERIENCE (NEUBRUTALIST ACCORDION)
+           ========================================================================== */
+        .accordion-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .accordion-card {
+            overflow: hidden;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background: var(--bg-card);
+            border: none;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            cursor: pointer;
+            font-family: var(--font-display);
+            transition: background-color 0.15s ease;
+        }
+
+        .accordion-trigger:hover {
+            background: #FFFDF8;
+        }
+
+        .accordion-card.is-open .accordion-trigger {
+            background: var(--accent-periwinkle);
+            border-bottom: var(--border);
+        }
+
+        .acc-title-wrap h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .acc-meta {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            margin-top: 0.3rem;
+        }
+
+        .accordion-card.is-open .acc-meta {
+            color: var(--ink);
+        }
+
+        .acc-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border: var(--border);
+            border-radius: 8px;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-card.is-open .acc-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-panel {
+            display: none;
+            padding: 1.5rem;
+            background: var(--bg-card);
+        }
+
+        .accordion-card.is-open .accordion-panel {
+            display: block;
+        }
+
+        .role-block {
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1.5px dashed #D5CCB9;
+        }
+
+        .role-block:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .role-heading {
+            font-family: var(--font-display);
+            font-size: 1.06rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .role-dates {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .role-bullets {
+            padding-left: 1.2rem;
+            margin: 0 0 0.85rem 0;
+            font-size: 0.94rem;
+        }
+
+        .role-bullets li {
+            margin-bottom: 0.4rem;
+        }
+
+        .role-tools {
+            font-size: 0.88rem;
+            background: var(--bg-cream);
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            padding: 0.55rem 0.85rem;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           7. SKILLS & STACK (6-CARD EDITORIAL BENTO GRID)
+           ========================================================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.35rem;
+        }
+
+        .skill-card {
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .skill-icon-box {
+            width: 48px;
+            height: 48px;
+            border: var(--border);
+            border-radius: 12px;
+            box-shadow: 2px 2px 0 var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .skill-card p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: var(--ink-muted);
+        }
+
+        /* ==========================================================================
+           8. FILTER PILLS (SHARED BY FAVOURITES & BLOG)
+           ========================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-pill {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: var(--border);
+            border-radius: 999px;
+            background: var(--bg-card);
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            cursor: pointer;
+            transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .filter-pill:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .filter-pill.active {
+            background: var(--ink);
+            color: #FFFFFF;
+            box-shadow: 2px 2px 0 var(--accent-aqua);
+        }
+
+        /* ==========================================================================
+           9. CURRENT FAVOURITES ("CURRENTLY LOVING")
+           ========================================================================== */
+        .favourites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem;
+        }
+
+        .fav-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .fav-top {
+            padding: 0.7rem 1.15rem;
+            border-bottom: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+
+        .fav-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .fav-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .fav-note {
+            font-size: 0.92rem;
+            color: #2E2E2E;
+            margin-bottom: 1rem;
+        }
+
+        .fav-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+        }
+
+        .fav-link {
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Goodreads Currently Reading Widget (Neubrutalist Restyle) */
+        #gr_custom_widget_1796774997 {
+            margin-bottom: 1rem;
+        }
+
+        .gr_custom_container_1796774997 {
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+            color: var(--ink) !important;
+            width: 100% !important;
+        }
+
+        .gr_custom_header_1796774997 {
+            display: none !important;
+        }
+
+        .gr_custom_each_container_1796774997 {
+            width: 100% !important;
+            clear: both;
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            grid-template-rows: auto auto;
+            column-gap: 0.85rem;
+            row-gap: 0.15rem;
+            align-items: center;
+            background: var(--bg-cream);
+            border: 1.5px solid var(--ink) !important;
+            border-radius: var(--radius-sm);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 0.65rem 0.75rem !important;
+            margin-bottom: 0.7rem !important;
+            overflow: visible !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .gr_custom_each_container_1796774997:last-of-type {
+            margin-bottom: 0 !important;
+        }
+
+        .gr_custom_each_container_1796774997:hover {
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 3.5px 3.5px 0 var(--ink);
+        }
+
+        .gr_custom_book_container_1796774997 {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            float: none !important;
+            margin-right: 0 !important;
+            width: 44px !important;
+            height: 64px !important;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            overflow: hidden !important;
+            background: var(--bg-card);
+            box-shadow: 2px 2px 0 var(--ink);
+            flex-shrink: 0;
+        }
+
+        .gr_custom_book_container_1796774997 a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gr_custom_book_container_1796774997 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: 0;
+        }
+
+        .gr_custom_title_1796774997 {
+            grid-column: 2;
+            grid-row: 1;
+            align-self: end;
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--ink);
+        }
+
+        .gr_custom_title_1796774997 a {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .gr_custom_title_1796774997 a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .gr_custom_author_1796774997 {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: start;
+            font-family: var(--font-mono);
+            font-size: 0.74rem !important;
+            color: var(--ink-muted);
+            line-height: 1.35;
+        }
+
+        .gr_custom_author_1796774997 a {
+            color: var(--ink-muted);
+            text-decoration: none;
+        }
+
+        .gr_custom_author_1796774997 a:hover {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .gr_custom_tags_1796774997 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem !important;
+            color: var(--ink-muted) !important;
+        }
+
+        .gr_custom_rating_1796774997 {
+            float: right;
+        }
+
+        #gr_custom_widget_1796774997 br,
+        #gr_custom_widget_1796774997 center {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           10. COMMENTS / TESTIMONIALS
+           ========================================================================== */
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .quote-card {
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .quote-mark {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            line-height: 1;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 0.4rem;
+        }
+
+        .quote-text {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding-top: 0.9rem;
+            border-top: 1.5px dashed #CFC6B8;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .author-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           12. FOOTER
+           ========================================================================== */
+        .site-footer {
+            border-top: var(--border);
+            background: var(--bg-card);
+            padding: 2.25rem 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .footer-copy {
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
             font-weight: 500;
-            font-size: 0.76rem;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            border: var(--border);
+            border-radius: 10px;
+            background: var(--bg-cream);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-aqua);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+
+            .circle {
+                width: 60px;
+                height: 60px;
+                align-self: flex-start;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+            }
+
+            .portrait-frame {
+                width: 240px;
+                height: 240px;
+            }
+
+            .projects-grid,
+            .skills-grid,
+            .favourites-grid,
+            .quotes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid,
+            .skills-grid,
+            .favourites-grid,
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-block {
+                padding: 2.25rem 0 3.25rem;
+            }
+
+            .hero-section {
+                padding: 2rem 0 3rem;
+            }
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom">
-        <div class="container">
-            <a class="navbar-brand fw-semibold" href="#">Kim Lizette Salinas</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav align-items-lg-center">
-                    <li class="nav-item">
-                        <a href="#about" class="nav-link text-white">
-                            About <i class="bi bi-file-earmark-person"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#projects" class="nav-link text-white">
-                            Projects &amp; Research <i class="bi bi-cpu"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#experience" class="nav-link text-white">
-                            Experience <i class="bi bi-person-workspace"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#skills" class="nav-link text-white">
-                            Skills <i class="bi bi-patch-check"></i>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#feedback" class="nav-link text-white">
-                            Comments <i class="bi bi-chat-left-quote"></i>
-                        </a>
-                    </li>
-                </ul>
+    <!-- ======================================================================
+         STICKY TOP HEADER & NEUBRUTALIST TAB BAR
+         ====================================================================== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#about" class="circle" id="brandHomeLink" aria-label="Kim Lizette Salinas — Back to About">
+                <div class="circle-text" id="sealText">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <path id="sealCirclePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                        </defs>
+                        <text>
+                            <textPath href="#sealCirclePath">KIM LIZETTE SALINAS &bull; KIM LIZETTE SALINAS &bull; </textPath>
+                        </text>
+                    </svg>
+                </div>
+                <div class="circle-dot" aria-hidden="true"></div>
+            </a>
+
+            <div class="tab-bar" role="tablist" aria-label="Portfolio Sections" id="portfolioTablist">
+                <button class="tab-btn" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about" data-accent="aqua" type="button">
+                    <i class="bi bi-person-badge"></i> About
+                </button>
+                <button class="tab-btn" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects" data-accent="aqua" type="button" tabindex="-1">
+                    <i class="bi bi-cpu"></i> Projects &amp; Research
+                </button>
+                <button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" data-tab="experience" data-accent="aqua" type="button" tabindex="-1">
+                    <i class="bi bi-briefcase"></i> Experience
+                </button>
+                <button class="tab-btn" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" data-tab="skills" data-accent="aqua" type="button" tabindex="-1">
+                    <i class="bi bi-layers"></i> Skills
+                </button>
+                <button class="tab-btn" role="tab" id="tab-favourites" aria-controls="panel-favourites" aria-selected="false" data-tab="favourites" data-accent="aqua" type="button" tabindex="-1">
+                    <i class="bi bi-heart"></i> Favourites
+                </button>
+                <button class="tab-btn" role="tab" id="tab-comments" aria-controls="panel-comments" aria-selected="false" data-tab="comments" data-accent="aqua" type="button" tabindex="-1">
+                    <i class="bi bi-chat-left-quote"></i> Comments
+                </button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <section id="about" class="mb-5 py-5 d-flex align-items-center">
-        <div class="about-bg"></div>
-        <div class="container-fluid py-4">
-            <div class="row align-items-center">
-                <div class="col-lg-6 px-4 px-md-5">
-                    <h1><span id="typed"></span></h1>
-                    <p>
-                        I build AI systems that hold up in production and under regulatory audit. With 7+ years of
-                        experience (6+ years at IBM) and an MSc in Artificial Intelligence and Data Science
-                        (Distinction) from the University of Hull, I specialize in Applied AI, backend engineering,
-                        and technical solution architecture.
-                    </p>
-                    <p class="mb-0">
-                        My work spans document intelligence, semantic search, LLM evaluation, and AI governance,
-                        backed by a Telematics Engineering foundation focused on reliability, security, and scalability.
-                    </p>
-                </div>
-                <div class="col-lg-6 d-flex align-items-center justify-content-center">
-                    <img src="me.jpg" alt="Kim Lizette Salinas" class="about-image" />
+    <main>
+        <!-- ==================================================================
+             TAB 1: ABOUT (#about)
+             ================================================================== -->
+        <section id="panel-about" class="hero-section tab-panel is-active" role="tabpanel" aria-labelledby="tab-about">
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Column -->
+                    <div class="hero-copy">
+                        <span class="eyebrow">
+                            <i class="bi bi-cpu-fill"></i>
+                            APPLIED AI &amp; BACKEND ENGINEER
+                        </span>
+
+                        <h1 class="hero-headline">
+                            <span id="typedText">Kim Lizette Salinas</span><span class="typed-cursor" aria-hidden="true"></span>
+                        </h1>
+
+                        <p>
+                            I build AI systems that hold up in production and under regulatory audit. With 7+ years of
+                            experience (6+ years at IBM) and an MSc in Artificial Intelligence and Data Science
+                            (Distinction) from the University of Hull, I specialize in Applied AI, backend engineering,
+                            and technical solution architecture.
+                        </p>
+                        <p>
+                            My work spans document intelligence, semantic search, LLM evaluation, and AI governance,
+                            backed by a Telematics Engineering foundation focused on reliability, security, and
+                            scalability.
+                        </p>
+
+                        <div class="hero-actions">
+                            <button type="button" class="neo-btn neo-btn-dark" data-jump-tab="projects">
+                                Explore Projects &amp; Research <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <button type="button" class="neo-btn neo-btn-aqua" data-jump-tab="experience">
+                                View Experience <i class="bi bi-briefcase-fill"></i>
+                            </button>
+                            <a href="mailto:kimlizsalinas@gmail.com" class="neo-btn neo-btn-light">
+                                <i class="bi bi-envelope-fill"></i> Get in Touch
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean Portrait & Stat Chips -->
+                    <div class="portrait-wrap">
+                        <div class="portrait-frame">
+                            <img src="me.jpg" alt="Kim Lizette Salinas" id="portraitImg" onerror="this.onerror=null; this.src='https://kimlizette.netlify.app/me.jpg';" />
+                        </div>
+                        <div class="stat-chips">
+                            <span class="stat-chip bg-aqua">7+ Years Exp</span>
+                            <span class="stat-chip bg-periwinkle">MSc Distinction &mdash; Univ. of Hull</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="projects" class="mb-5 py-3">
-        <div class="container">
-            <h1 class="display-4 fw-bold text-center mb-4">Projects &amp; Research</h1>
-            <div class="row g-4 justify-content-center">
-                <!-- NER Redaction -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card project-card">
-                        <div class="card-body d-flex flex-column">
-                            <span class="project-eyebrow mb-1">Applied NLP &middot; Open-Source Library</span>
-                            <h4 class="card-title fw-bold">Scalable Corporate Entity Redaction (NER)</h4>
-                            <p class="text-muted small mb-2">UK GDPR &amp; DSAR Compliance &middot; PyPI Package &amp; Live Demo &middot; 2026</p>
-                            <p class="card-text">
+        <!-- ==================================================================
+             TAB 2: PROJECTS & RESEARCH (#projects)
+             ================================================================== -->
+        <section id="panel-projects" class="section-block tab-panel" role="tabpanel" aria-labelledby="tab-projects" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow bg-aqua">
+                            <i class="bi bi-stars"></i> Selected Work
+                        </span>
+                        <h2 class="section-title">Projects &amp; Research</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Open-source NLP libraries, MSc AI research deployed to production, and published engineering work.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Card 1: NER Redaction (Seafoam Header) -->
+                    <article class="neo-card neo-card-interactive project-card">
+                        <div class="project-header bg-periwinkle">
+                            <span>Applied NLP &middot; Open-Source Library</span>
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Scalable Corporate Entity Redaction (NER)</h3>
+                            <p class="project-meta">UK GDPR &amp; DSAR Compliance &middot; PyPI Package &amp; Live Demo &middot; 2026</p>
+                            <p class="project-desc">
                                 End-to-end NER benchmark and installable Python library (<code>ner-redaction</code>) for
                                 detecting and pseudonymizing corporate client names (<code>ORG</code>) in unstructured
                                 text for regulatory audits.
                             </p>
-                            <ul class="project-highlights mb-3">
+                            <ul class="project-bullets">
                                 <li>Benchmarked CRF, SVM, spaCy CNN, and fine-tuned <strong>DistilRoBERTa</strong> on CoNLL-2003, reaching <strong>86.6% ORG F1</strong> (88.6% overall F1) at 11.46 ms/sentence on CPU.</li>
                                 <li>Delivers consistent <code>[ORG_n]</code> masking, PII-free JSON audit logs, automated human-in-the-loop review flags, and a <code>ner-redact</code> CLI.</li>
                                 <li>Includes a privacy-first <strong>WebAssembly</strong> Transformer demo on Hugging Face Spaces where no text leaves the browser.</li>
                             </ul>
-                            <div class="mt-auto pt-2">
-                                <div class="d-flex flex-wrap gap-1 mb-3">
-                                    <span class="badge rounded-pill tech-badge">Python</span>
-                                    <span class="badge rounded-pill tech-badge">DistilRoBERTa</span>
-                                    <span class="badge rounded-pill tech-badge">spaCy</span>
-                                    <span class="badge rounded-pill tech-badge">Transformers.js</span>
-                                    <span class="badge rounded-pill tech-badge">PyPI</span>
+                            <div class="project-footer">
+                                <div class="tag-group">
+                                    <span class="tag-pill">Python</span>
+                                    <span class="tag-pill">DistilRoBERTa</span>
+                                    <span class="tag-pill">spaCy</span>
+                                    <span class="tag-pill">Transformers.js</span>
+                                    <span class="tag-pill">PyPI</span>
                                 </div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="https://huggingface.co/spaces/kimlizette/ner-redaction-demo" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-dark btn-sm">
+                                <div class="project-links">
+                                    <a href="https://huggingface.co/spaces/kimlizette/ner-redaction-demo" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
                                         <i class="bi bi-box-arrow-up-right"></i> Live Demo
                                     </a>
-                                    <a href="https://github.com/kimlizette/ner_redaction" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-outline-dark btn-sm">
+                                    <a href="https://github.com/kimlizette/ner_redaction" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
                                         <i class="bi bi-github"></i> Repo
                                     </a>
-                                    <a href="https://pypi.org/project/ner-redaction/" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-outline-secondary btn-sm">
+                                    <a href="https://pypi.org/project/ner-redaction/" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
                                         <i class="bi bi-box-seam"></i> PyPI
                                     </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- MSc Dissertation + Team Builder -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card project-card">
-                        <div class="card-body d-flex flex-column">
-                            <span class="project-eyebrow mb-1">MSc Dissertation &middot; Full-Stack AI App</span>
-                            <h4 class="card-title fw-bold">Pok&eacute;mon Emerald Line Matching &amp; Team Builder</h4>
-                            <p class="text-muted small mb-2">University of Hull &middot; MSc in AI &amp; Data Science (Distinction) &middot; 2025 &ndash; 2026</p>
-                            <p class="card-text">
+                    <!-- Card 2: Pokémon Emerald (Aqua Header) -->
+                    <article class="neo-card neo-card-interactive project-card">
+                        <div class="project-header bg-periwinkle">
+                            <span>MSc Dissertation &middot; Full-Stack AI App</span>
+                            <i class="bi bi-controller"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Pok&eacute;mon Emerald Line Matching &amp; Team Builder</h3>
+                            <p class="project-meta">University of Hull &middot; MSc in AI &amp; Data Science (Distinction) &middot; 2025 &ndash; 2026</p>
+                            <p class="project-desc">
                                 Dual-pipeline hybrid AI framework and interactive <strong>Team Builder</strong> web app
                                 generating optimal 6-Pok&eacute;mon counter-teams across 87 billion Hoenn combinations
                                 for all 18 Gym, Rival, and Elite Four battles&mdash;plus custom opponent teams.
                             </p>
-                            <ul class="project-highlights mb-3">
+                            <ul class="project-bullets">
                                 <li><strong>Multi-Task Learning</strong> neural network trained on 100k synthetic matchups (<strong>0.0172</strong> win-probability MAE; <strong>100%</strong> tactical accuracy) paired with a progression-aware <strong>Genetic Algorithm</strong>.</li>
                                 <li>Combines a <strong>TF-IDF</strong> cosine-similarity item/berry recommender with <strong>LLM</strong> battle tips (Llama 3 via Ollama; Gemini 2.5 Flash in production), validated against PvPoke.</li>
                                 <li>Deployed with a <strong>React + IBM Carbon</strong> frontend on GitHub Pages and a lightweight pure-NumPy <strong>FastAPI</strong> inference service on Render.</li>
                             </ul>
-                            <div class="mt-auto pt-2">
-                                <div class="d-flex flex-wrap gap-1 mb-3">
-                                    <span class="badge rounded-pill tech-badge">Keras &amp; NumPy</span>
-                                    <span class="badge rounded-pill tech-badge">Genetic Algorithms</span>
-                                    <span class="badge rounded-pill tech-badge">Llama 3 / Gemini</span>
-                                    <span class="badge rounded-pill tech-badge">FastAPI</span>
-                                    <span class="badge rounded-pill tech-badge">React &amp; Carbon</span>
+                            <div class="project-footer">
+                                <div class="tag-group">
+                                    <span class="tag-pill">Keras &amp; NumPy</span>
+                                    <span class="tag-pill">Genetic Algorithms</span>
+                                    <span class="tag-pill">Llama 3 / Gemini</span>
+                                    <span class="tag-pill">FastAPI</span>
+                                    <span class="tag-pill">React &amp; Carbon</span>
                                 </div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="https://kimlizette.github.io/team_builder/" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-dark btn-sm">
+                                <div class="project-links">
+                                    <a href="https://kimlizette.github.io/team_builder/" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-dark neo-btn-sm">
                                         <i class="bi bi-box-arrow-up-right"></i> Live Team Builder
                                     </a>
-                                    <a href="https://github.com/kimlizette/pokemon_line_matching_showcase" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-outline-dark btn-sm">
+                                    <a href="https://github.com/kimlizette/pokemon_line_matching_showcase" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
                                         <i class="bi bi-github"></i> Dissertation Showcase
                                     </a>
-                                    <a href="https://doi.org/10.5281/zenodo.24601700" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-outline-secondary btn-sm">
+                                    <a href="https://doi.org/10.5281/zenodo.24601700" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
                                         <i class="bi bi-journal-text"></i> Zenodo DOI
                                     </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- UNIPOLI Virtual Tour -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="card project-card">
-                        <div class="card-body d-flex flex-column">
-                            <span class="project-eyebrow mb-1">Published Article &middot; BSc Research</span>
-                            <h4 class="card-title fw-bold">UNIPOLI Virtual Tour</h4>
-                            <p class="text-muted small mb-2">Universidad Polit&eacute;cnica de Durango &middot; BSc in Telematics Engineering (First Class)</p>
-                            <p class="card-text">
+                    <!-- Card 3: UNIPOLI Virtual Tour (Periwinkle Header) -->
+                    <article class="neo-card neo-card-interactive project-card">
+                        <div class="project-header bg-periwinkle">
+                            <span>Published Article &middot; BSc Research</span>
+                            <i class="bi bi-journal-bookmark-fill"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">UNIPOLI Virtual Tour</h3>
+                            <p class="project-meta">Universidad Polit&eacute;cnica de Durango &middot; BSc in Telematics Engineering (First Class)</p>
+                            <p class="project-desc">
                                 Authored technical article detailing the architecture, development workflow, and UX
                                 techniques behind an interactive virtual tour of Universidad Polit&eacute;cnica de
                                 Durango.
                             </p>
-                            <ul class="project-highlights mb-3">
+                            <ul class="project-bullets">
                                 <li>Provides an in-depth breakdown of the technical components and interactive navigation pipeline used to model campus spaces.</li>
                                 <li>Explains the design and optimization methods applied to deliver a responsive, accessible user experience.</li>
                             </ul>
-                            <div class="mt-auto pt-2">
-                                <div class="d-flex flex-wrap gap-1 mb-3">
-                                    <span class="badge rounded-pill tech-badge">Web Architecture</span>
-                                    <span class="badge rounded-pill tech-badge">Virtual Tour</span>
-                                    <span class="badge rounded-pill tech-badge">UX Design</span>
-                                    <span class="badge rounded-pill tech-badge">Publication</span>
+                            <div class="project-footer">
+                                <div class="tag-group">
+                                    <span class="tag-pill">Web Architecture</span>
+                                    <span class="tag-pill">Virtual Tour</span>
+                                    <span class="tag-pill">UX Design</span>
+                                    <span class="tag-pill">Publication</span>
                                 </div>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="https://itchihuahua.mx/revista_electro/2021/C-Sub13.pdf" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-outline-secondary btn-sm">
+                                <div class="project-links">
+                                    <a href="https://itchihuahua.mx/revista_electro/2021/C-Sub13.pdf" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-light neo-btn-sm">
                                         <i class="bi bi-journal-text"></i> Article in Spanish
                                     </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="experience" class="mb-5 py-3">
-        <div class="container">
-            <h1 class="display-4 fw-bold text-center mb-4">Professional Experience</h1>
-            <div class="accordion" id="experienceAccordion">
-                <!-- IBM -->
-                <div class="accordion-item">
-                    <h3 class="accordion-header" id="headingOne">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                            <strong>IBM &mdash; AI Developer (6+ years)</strong>
-                        </button>
-                    </h3>
-                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
-                        data-bs-parent="#experienceAccordion">
-                        <div class="accordion-body">
-                            <p><strong>Duration:</strong> October 2020 &ndash; November 2026</p>
-                            <p><strong>Location:</strong> Guadalajara, Jalisco, Mexico</p>
-
-                            <p class="mb-1"><strong>AI Developer &amp; Technical Solution Architect</strong> &mdash; Chief Data Office (AI Capabilities)</p>
-                            <p class="text-muted">May 2024 &ndash; November 2026</p>
-                            <ul>
-                                <li>Engineered a Python NER &amp; OCR document intelligence pipeline integrated with Box API / Box Gen SDK, PyMuPDF, and Tesseract, reducing manual regulatory review by 80% and PI detection errors by 95%.</li>
-                                <li>Built a semantic search POC using Milvus and IBM Granite LLMs on watsonx that reduced document lookup time by 95% (from 60 minutes to 3 minutes), alongside systematic LLM evaluation.</li>
-                                <li>Architected watsonx.governance model governance and FactSheet logging, refactoring into a YAML-driven design that reduced net codebase size by ~860 lines.</li>
-                                <li>Developed a policy-enforced compliance file manager with IBM Guardium for a global aerospace client and maintained zero production incidents across 4 live AI services.</li>
-                            </ul>
-                            <p><strong>Tools:</strong> Python, FastAPI, PyTorch, Hugging Face, spaCy, Milvus, watsonx, watsonx.governance, IBM Guardium, Kubernetes, Red Hat OpenShift, Docker.</p>
-                            <hr>
-
-                            <p class="mb-1"><strong>Software Developer</strong> &mdash; Enterprise Data (Cognitive Enterprise Data Platform Security)</p>
-                            <p class="text-muted">August 2022 &ndash; May 2024</p>
-                            <ul>
-                                <li>Designed and developed front-end and back-end components for a data-secured file management tool aligned with enterprise security standards.</li>
-                                <li>Strengthened vulnerability detection and configured reverse proxy routing and AI-assisted workflow automations.</li>
-                            </ul>
-                            <p><strong>Tools:</strong> Python, Node.js, IBM Cloud, IBM Security Verify, Fybrik, NGINX, Kubernetes, ArgoCD, Redis, IBM Guardium.</p>
-                            <hr>
-
-                            <p class="mb-1"><strong>Software Developer</strong> &mdash; Chief Information Office (Integration Services)</p>
-                            <p class="text-muted">October 2020 &ndash; July 2022</p>
-                            <ul>
-                                <li>Built and containerized microservices for hybrid cloud deployment following TDD, Agile practices, and auditability standards.</li>
-                                <li>Supported middleware integration, code quality checks, monitoring, and microservices documentation.</li>
-                            </ul>
-                            <p><strong>Tools:</strong> Python, Java, JavaScript, TypeScript, Docker, Red Hat OpenShift, IBM Cloud, IBM Cloudant, SonarQube, REST APIs.</p>
-                        </div>
+        <!-- ==================================================================
+             TAB 3: PROFESSIONAL EXPERIENCE (#experience)
+             ================================================================== -->
+        <section id="panel-experience" class="section-block tab-panel" role="tabpanel" aria-labelledby="tab-experience" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow bg-aqua">
+                            <i class="bi bi-briefcase-fill"></i> Career Timeline
+                        </span>
+                        <h2 class="section-title">Professional Experience</h2>
                     </div>
+                    <p class="section-subtitle">
+                        From enterprise AI governance and cloud security at IBM to full-stack web engineering and teaching.
+                    </p>
                 </div>
 
-                <!-- COBAED -->
-                <div class="accordion-item">
-                    <h3 class="accordion-header" id="headingTwo">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                            <strong>Colegio de Bachilleres del Estado de Durango &mdash; English Language Teacher</strong>
+                <div class="accordion-stack" id="experienceAccordion">
+                    <!-- IBM (Open by default) -->
+                    <div class="neo-card accordion-card is-open">
+                        <button class="accordion-trigger" type="button" aria-expanded="true">
+                            <div class="acc-title-wrap">
+                                <h3>IBM &mdash; AI Developer</h3>
+                                <div class="acc-meta">October 2020 &ndash; November 2026 &middot; Guadalajara, Jalisco, Mexico</div>
+                            </div>
+                            <span class="acc-icon" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
                         </button>
-                    </h3>
-                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
-                        data-bs-parent="#experienceAccordion">
-                        <div class="accordion-body">
-                            <p><strong>Duration:</strong> August 2023 &ndash; March 2024</p>
-                            <p><strong>Location:</strong> Durango, Mexico</p>
-                            <ul>
+                        <div class="accordion-panel">
+                            <div class="role-block">
+                                <div class="role-heading">AI Developer &amp; Technical Solution Architect &mdash; Chief Data Office (AI Capabilities)</div>
+                                <div class="role-dates">May 2024 &ndash; November 2026</div>
+                                <ul class="role-bullets">
+                                    <li>Engineered a Python NER &amp; OCR document intelligence pipeline integrated with Box API / Box Gen SDK, PyMuPDF, and Tesseract, reducing manual regulatory review by 80% and PI detection errors by 95%.</li>
+                                    <li>Built a semantic search POC using Milvus and IBM Granite LLMs on watsonx that reduced document lookup time by 95% (from 60 minutes to 3 minutes), alongside systematic LLM evaluation.</li>
+                                    <li>Architected watsonx.governance model governance and FactSheet logging, refactoring into a YAML-driven design that reduced net codebase size by ~860 lines.</li>
+                                    <li>Developed a policy-enforced compliance file manager with IBM Guardium for a global aerospace client and maintained zero production incidents across 4 live AI services.</li>
+                                </ul>
+                                <p class="role-tools"><strong>Tools:</strong> Python, FastAPI, PyTorch, Hugging Face, spaCy, Milvus, watsonx, watsonx.governance, IBM Guardium, Kubernetes, Red Hat OpenShift, Docker.</p>
+                            </div>
+
+                            <div class="role-block">
+                                <div class="role-heading">Software Developer &mdash; Enterprise Data (Cognitive Enterprise Data Platform Security)</div>
+                                <div class="role-dates">August 2022 &ndash; May 2024</div>
+                                <ul class="role-bullets">
+                                    <li>Designed and developed front-end and back-end components for a data-secured file management tool aligned with enterprise security standards.</li>
+                                    <li>Strengthened vulnerability detection and configured reverse proxy routing and AI-assisted workflow automations.</li>
+                                </ul>
+                                <p class="role-tools"><strong>Tools:</strong> Python, Node.js, IBM Cloud, IBM Security Verify, Fybrik, NGINX, Kubernetes, ArgoCD, Redis, IBM Guardium.</p>
+                            </div>
+
+                            <div class="role-block">
+                                <div class="role-heading">Software Developer &mdash; Chief Information Office (Integration Services)</div>
+                                <div class="role-dates">October 2020 &ndash; July 2022</div>
+                                <ul class="role-bullets">
+                                    <li>Built and containerized microservices for hybrid cloud deployment following TDD, Agile practices, and auditability standards.</li>
+                                    <li>Supported middleware integration, code quality checks, monitoring, and microservices documentation.</li>
+                                </ul>
+                                <p class="role-tools"><strong>Tools:</strong> Python, Java, JavaScript, TypeScript, Docker, Red Hat OpenShift, IBM Cloud, IBM Cloudant, SonarQube, REST APIs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COBAED -->
+                    <div class="neo-card accordion-card">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <div class="acc-title-wrap">
+                                <h3>Colegio de Bachilleres del Estado de Durango &mdash; English Language Teacher</h3>
+                                <div class="acc-meta">August 2023 &ndash; March 2024 &middot; Durango, Mexico</div>
+                            </div>
+                            <span class="acc-icon" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                        </button>
+                        <div class="accordion-panel">
+                            <ul class="role-bullets" style="margin-bottom: 0;">
                                 <li>Designed and delivered structured lesson plans to build reading, writing, and speaking proficiency in English.</li>
                             </ul>
                         </div>
                     </div>
-                </div>
 
-                <!-- PSL -->
-                <div class="accordion-item">
-                    <h3 class="accordion-header" id="headingThree">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                            <strong>PSL Group &mdash; Frontend Developer</strong>
+                    <!-- PSL Group -->
+                    <div class="neo-card accordion-card">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <div class="acc-title-wrap">
+                                <h3>PSL Group &mdash; Frontend Developer</h3>
+                                <div class="acc-meta">June 2019 &ndash; October 2020 &middot; Quer&eacute;taro, Mexico</div>
+                            </div>
+                            <span class="acc-icon" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
                         </button>
-                    </h3>
-                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
-                        data-bs-parent="#experienceAccordion">
-                        <div class="accordion-body">
-                            <p><strong>Duration:</strong> June 2019 &ndash; October 2020</p>
-                            <p><strong>Location:</strong> Quer&eacute;taro, Mexico</p>
-                            <ul>
+                        <div class="accordion-panel">
+                            <ul class="role-bullets">
                                 <li>Programmed custom front-end logic for web surveys and ran pre/post-launch QA validation.</li>
                                 <li>Collaborated with project managers and vendors to ensure on-schedule delivery and trained new team members.</li>
                             </ul>
-                            <p><strong>Tools:</strong> JavaScript, jQuery, HTML5, CSS3, ConfirmIT.</p>
+                            <p class="role-tools"><strong>Tools:</strong> JavaScript, jQuery, HTML5, CSS3, ConfirmIT.</p>
                         </div>
                     </div>
-                </div>
 
-                <!-- IIE -->
-                <div class="accordion-item">
-                    <h3 class="accordion-header" id="headingFour">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                            <strong>Universidad de la Frontera &mdash; Instituto de Inform&aacute;tica Educativa &mdash; Web Developer</strong>
+                    <!-- Universidad de la Frontera -->
+                    <div class="neo-card accordion-card">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <div class="acc-title-wrap">
+                                <h3>Universidad de la Frontera, Instituto de Inform&aacute;tica Educativa - Web Developer (Internship)</h3>
+                                <div class="acc-meta">September 2018 &ndash; December 2018 &middot; Temuco, Chile</div>
+                            </div>
+                            <span class="acc-icon" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
                         </button>
-                    </h3>
-                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
-                        data-bs-parent="#experienceAccordion">
-                        <div class="accordion-body">
-                            <p><strong>Duration:</strong> September 2018 &ndash; December 2018</p>
-                            <p><strong>Location:</strong> Temuco, Chile</p>
-                            <ul>
+                        <div class="accordion-panel">
+                            <ul class="role-bullets">
                                 <li>Built a web application with authentication and face recognition integration, backed by database APIs and server setup.</li>
                             </ul>
-                            <p><strong>Tools:</strong> HTML5, CSS3, JavaScript, PHP, REST APIs, SQL, GitHub.</p>
+                            <p class="role-tools"><strong>Tools:</strong> HTML5, CSS3, JavaScript, PHP, REST APIs, SQL, GitHub.</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="skills" class="mb-5 py-3">
-        <h1 class="display-4 fw-bold text-center mb-4">Skills &amp; Stack</h1>
-        <div id="skillsCarousel" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="container">
-                        <div class="row text-center g-4">
-                            <div class="col-md-4">
-                                <i class="bi bi-robot" style="font-size: 3rem;"></i>
-                                <h3>Applied AI &amp; NLP</h3>
-                                <p>LLMs (Llama 3.2, IBM Granite), PyTorch, Hugging Face, spaCy, OCR, LLM Evaluation</p>
-                            </div>
-                            <div class="col-md-4">
-                                <i class="bi bi-server" style="font-size: 3rem;"></i>
-                                <h3>Backend &amp; Data</h3>
-                                <p>Python, FastAPI, Node.js, TypeScript, Milvus, Redis, SQL, IBM DB2, Cloudant</p>
-                            </div>
-                            <div class="col-md-4">
-                                <i class="bi bi-cloud-fill" style="font-size: 3rem;"></i>
-                                <h3>Cloud &amp; Orchestration</h3>
-                                <p>Kubernetes, Red Hat OpenShift, Docker, ArgoCD, IBM Cloud, watsonx</p>
-                            </div>
-                        </div>
+        <!-- ==================================================================
+             TAB 4: SKILLS & STACK (#skills)
+             ================================================================== -->
+        <section id="panel-skills" class="section-block tab-panel" role="tabpanel" aria-labelledby="tab-skills" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow bg-aqua">
+                            <i class="bi bi-layers-fill"></i> Technical Toolkit
+                        </span>
+                        <h2 class="section-title">Skills &amp; Stack</h2>
                     </div>
+                    <p class="section-subtitle">
+                        Core technologies, architectures, and languages used to design, deploy, and govern production AI systems.
+                    </p>
                 </div>
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row text-center g-4">
-                            <div class="col-md-4">
-                                <i class="bi bi-shield-lock-fill" style="font-size: 3rem;"></i>
-                                <h3>Governance &amp; Security</h3>
-                                <p>watsonx.governance, IBM Guardium, IBM Security Verify, Compliance &amp; Auditability</p>
-                            </div>
-                            <div class="col-md-4">
-                                <i class="bi bi-diagram-3-fill" style="font-size: 3rem;"></i>
-                                <h3>Solution Architecture</h3>
-                                <p>Microservices, REST APIs, System Design, Production Reliability, Technical Leadership</p>
-                            </div>
-                            <div class="col-md-4">
-                                <i class="bi bi-translate" style="font-size: 3rem;"></i>
-                                <h3>Languages</h3>
-                                <p>Spanish (Native), English (C1), French (B2)</p>
-                            </div>
-                        </div>
+
+                <div class="skills-grid">
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-robot"></i></div>
+                        <h3>Applied AI &amp; NLP</h3>
+                        <p>LLMs (Llama 3.2, IBM Granite), PyTorch, Hugging Face, spaCy, OCR, LLM Evaluation</p>
+                    </div>
+
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-server"></i></div>
+                        <h3>Backend &amp; Data</h3>
+                        <p>Python, FastAPI, Node.js, TypeScript, Milvus, Redis, SQL, IBM DB2, Cloudant</p>
+                    </div>
+
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-cloud-fill"></i></div>
+                        <h3>Cloud &amp; Orchestration</h3>
+                        <p>Kubernetes, Red Hat OpenShift, Docker, ArgoCD, IBM Cloud, watsonx</p>
+                    </div>
+
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-shield-lock-fill"></i></div>
+                        <h3>Governance &amp; Security</h3>
+                        <p>watsonx.governance, IBM Guardium, IBM Security Verify, Compliance &amp; Auditability</p>
+                    </div>
+
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-diagram-3-fill"></i></div>
+                        <h3>Solution Architecture</h3>
+                        <p>Microservices, REST APIs, System Design, Production Reliability, Technical Leadership</p>
+                    </div>
+
+                    <div class="neo-card neo-card-interactive skill-card">
+                        <div class="skill-icon-box bg-glacier"><i class="bi bi-translate"></i></div>
+                        <h3>Languages</h3>
+                        <p>Spanish (Native), English (C1), French (B2)</p>
                     </div>
                 </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#skillsCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#skillsCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-    </section>
+        </section>
 
-    <section id="feedback" class="mb-5 py-3">
-        <h1 class="display-4 fw-bold text-center mb-4">Comments</h1>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="card mb-4 h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Cynthia Lomas</h5>
-                            <p class="card-text">"Kim's expertise and professionalism are outstanding. Her skills in software development and automation are top-notch!"</p>
-                        </div>
+        <!-- ==================================================================
+             TAB 5: CURRENT FAVOURITES ("CURRENTLY LOVING") (#favourites)
+             ================================================================== -->
+        <section id="panel-favourites" class="section-block tab-panel" role="tabpanel" aria-labelledby="tab-favourites" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow bg-aqua">
+                            <i class="bi bi-heart-fill"></i> Offline &amp; Personal
+                        </span>
+                        <h2 class="section-title">Currently Loving</h2>
                     </div>
+                    <p class="section-subtitle">
+                        A rotating shelf of favourite restaurants, food &amp; drinks, books, and places bringing me joy right now.
+                    </p>
                 </div>
-                <div class="col-md-4">
-                    <div class="card mb-4 h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Abril Rodriguez</h5>
-                            <p class="card-text">"I had a great experience working with Kim. Her insights into AI and cloud technologies were invaluable to our project."</p>
+
+                <!-- Category Filter Pills (populated dynamically when multiple categories exist) -->
+                <div class="filter-bar" id="favFilters" role="tablist" aria-label="Filter favourites by category" hidden></div>
+
+                <!-- Favourites Cards (static Goodreads widget card + any dynamic entries from FAVOURITES JS array) -->
+                <div class="favourites-grid" id="favouritesGrid">
+                    <article class="neo-card neo-card-interactive fav-card" data-category="Books" data-static-fav="true">
+                        <div class="fav-top bg-periwinkle">
+                            <span>Books</span>
+                            <i class="bi bi-book-half"></i>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card mb-4 h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">Rosalba Villanueva</h5>
-                            <p class="card-text">"Kim's dedication and problem-solving skills are impressive. She consistently delivers high-quality results."</p>
+                        <div class="fav-body">
+                            <h3 class="fav-title">Currently reading</h3>
+                            <p class="project-meta" style="margin-bottom: 0.85rem;">Live shelf via Goodreads</p>
+
+                            <!-- Show static HTML/CSS as a placeholder in case js is not enabled - javascript include will override this if things work -->
+                            <div id="gr_custom_widget_1796774997">
+                                <div class="gr_custom_container_1796774997">
+                                    <h2 class="gr_custom_header_1796774997">
+                                        <a style="text-decoration: none;" rel="nofollow" href="https://www.goodreads.com/review/list/29714875-kim-l?shelf=currently-reading&amp;utm_medium=api&amp;utm_source=custom_widget">Currently reading</a>
+                                    </h2>
+                                    <div class="gr_custom_each_container_1796774997">
+                                        <div class="gr_custom_book_container_1796774997">
+                                            <a title="Pro Bono" rel="nofollow" target="_blank" href="https://www.goodreads.com/review/show/8624995723?utm_medium=api&amp;utm_source=custom_widget"><img alt="Pro Bono" border="0" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1727224020l/215959515._SY75_.jpg" /></a>
+                                        </div>
+                                        <div class="gr_custom_title_1796774997">
+                                            <a rel="nofollow" target="_blank" href="https://www.goodreads.com/review/show/8624995723?utm_medium=api&amp;utm_source=custom_widget">Pro Bono</a>
+                                        </div>
+                                        <div class="gr_custom_author_1796774997">
+                                            by <a rel="nofollow" target="_blank" href="https://www.goodreads.com/author/show/36341.Thomas_Perry">Thomas Perry</a>
+                                        </div>
+                                    </div>
+                                    <div class="gr_custom_each_container_1796774997">
+                                        <div class="gr_custom_book_container_1796774997">
+                                            <a title="Mal de amores" rel="nofollow" target="_blank" href="https://www.goodreads.com/review/show/9094400104?utm_medium=api&amp;utm_source=custom_widget"><img alt="Mal de amores" border="0" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1172549286l/189400._SY75_.jpg" /></a>
+                                        </div>
+                                        <div class="gr_custom_title_1796774997">
+                                            <a rel="nofollow" target="_blank" href="https://www.goodreads.com/review/show/9094400104?utm_medium=api&amp;utm_source=custom_widget">Mal de amores</a>
+                                        </div>
+                                        <div class="gr_custom_author_1796774997">
+                                            by <a rel="nofollow" target="_blank" href="https://www.goodreads.com/author/show/1210837._ngeles_Mastretta">&Aacute;ngeles Mastretta</a>
+                                        </div>
+                                    </div>
+                                    <br style="clear: both" />
+                                    <center>
+                                        <a rel="nofollow" href="https://www.goodreads.com/"><img alt="goodreads.com" style="border:0" src="https://s.gr-assets.com/images/widget/widget_logo.gif" /></a>
+                                    </center>
+                                    <noscript>
+                                        Share <a rel="nofollow" href="https://www.goodreads.com/">book reviews</a> and ratings with Kim, and even join a <a rel="nofollow" href="https://www.goodreads.com/group">book club</a> on Goodreads.
+                                    </noscript>
+                                </div>
+                            </div>
+                            <script src="https://www.goodreads.com/review/custom_widget/29714875.Currently%20reading?cover_position=left&cover_size=small&num_books=5&order=a&shelf=currently-reading&show_author=1&show_cover=1&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_added&widget_bg_color=FFFFFF&widget_bg_transparent=&widget_border_width=1&widget_id=1796774997&widget_text_color=000000&widget_title_size=medium&widget_width=medium" type="text/javascript" charset="utf-8"></script>
+
+                            <div class="fav-footer">
+                                <span class="tag-pill">Reading Now</span>
+                                <a href="https://www.goodreads.com/review/list/29714875-kim-l?shelf=currently-reading" target="_blank" rel="noopener noreferrer" class="fav-link">
+                                    Goodreads <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="container">
-        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
-            <div class="col-md-6 d-flex align-items-center">
-                &copy; 2026 Kim Lizette Salinas Villanueva
+        <!-- ==================================================================
+             TAB 6: COMMENTS / TESTIMONIALS (#comments)
+             ================================================================== -->
+        <section id="panel-comments" class="section-block tab-panel" role="tabpanel" aria-labelledby="tab-comments" hidden>
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow bg-aqua">
+                            <i class="bi bi-chat-left-quote-fill"></i> Kind Words
+                        </span>
+                        <h2 class="section-title">Comments</h2>
+                    </div>
+                </div>
+
+                <div class="quotes-grid">
+                    <blockquote class="neo-card quote-card" style="margin: 0;">
+                        <div>
+                            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p class="quote-text">
+                                Kim's expertise and professionalism are outstanding. Her skills in software development
+                                and automation are top-notch!
+                            </p>
+                        </div>
+                        <footer class="quote-author">
+                            <span class="author-dot bg-periwinkle">CL</span>
+                            <span>Cynthia Lomas</span>
+                        </footer>
+                    </blockquote>
+
+                    <blockquote class="neo-card quote-card" style="margin: 0;">
+                        <div>
+                            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p class="quote-text">
+                                I had a great experience working with Kim. Her insights into AI and cloud technologies
+                                were invaluable to our project.
+                            </p>
+                        </div>
+                        <footer class="quote-author">
+                            <span class="author-dot bg-periwinkle">AR</span>
+                            <span>Abril Rodriguez</span>
+                        </footer>
+                    </blockquote>
+
+                    <blockquote class="neo-card quote-card" style="margin: 0;">
+                        <div>
+                            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                            <p class="quote-text">
+                                Kim's dedication and problem-solving skills are impressive. She consistently delivers
+                                high-quality results.
+                            </p>
+                        </div>
+                        <footer class="quote-author">
+                            <span class="author-dot bg-periwinkle">RV</span>
+                            <span>Rosalba Villanueva</span>
+                        </footer>
+                    </blockquote>
+                </div>
             </div>
+        </section>
+    </main>
 
-            <ul class="nav col-md-6 justify-content-end list-unstyled d-flex">
-                <li class="ms-3">
-                    <a class="text-body-secondary fs-5" href="mailto:kimlizsalinas@gmail.com" aria-label="Email">
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-copy">&copy; 2026 Kim Lizette Salinas Villanueva</div>
+            <ul class="social-links">
+                <li>
+                    <a href="mailto:kimlizsalinas@gmail.com" aria-label="Email">
                         <i class="bi bi-envelope-fill"></i>
                     </a>
                 </li>
-                <li class="ms-3">
-                    <a class="text-body-secondary fs-5" href="https://www.linkedin.com/in/kim-lizette/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <li>
+                    <a href="https://www.linkedin.com/in/kim-lizette/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <i class="bi bi-linkedin"></i>
                     </a>
                 </li>
-                <li class="ms-3">
-                    <a class="text-body-secondary fs-5" href="https://www.credly.com/users/kim-salinas" target="_blank" rel="noopener noreferrer" aria-label="Credly">
-                        <i class="bi bi-patch-check"></i>
+                <li>
+                    <a href="https://www.credly.com/users/kim-salinas" target="_blank" rel="noopener noreferrer" aria-label="Credly">
+                        <i class="bi bi-patch-check-fill"></i>
                     </a>
                 </li>
-                <li class="ms-3">
-                    <a class="text-body-secondary fs-5" href="https://github.com/kimlizette" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <li>
+                    <a href="https://github.com/kimlizette" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <i class="bi bi-github"></i>
                     </a>
                 </li>
-                <li class="ms-3">
-                    <a class="text-body-secondary fs-5" href="https://www.goodreads.com/user/show/29714875-kim-l" target="_blank" rel="noopener noreferrer" aria-label="Goodreads">
-                        <i class="bi bi-book"></i>
+                <li>
+                    <a href="https://www.goodreads.com/user/show/29714875-kim-l" target="_blank" rel="noopener noreferrer" aria-label="Goodreads">
+                        <i class="bi bi-book-fill"></i>
                     </a>
                 </li>
             </ul>
-        </footer>
-    </div>
+        </div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- ======================================================================
+         JAVASCRIPT: EDITABLE DATA + INTERACTIVITY
+         ====================================================================== -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            new Typed("#typed", {
-                strings: [
-                    "Kim Lizette Salinas",
-                    "Senior AI Engineer",
-                ],
-                typeSpeed: 50,
-                backSpeed: 25,
-                backDelay: 2500,
-                startDelay: 400,
-                loop: true,
-                showCursor: true,
-                cursorChar: "|"
-            });
+        /* --------------------------------------------------------------------
+           1. EDITABLE FAVOURITES DATA
+           The live Goodreads "Currently reading" card is rendered in HTML above.
+           Add extra favourite items here anytime—the grid and filter pills update automatically!
+           Valid categories: "Restaurants", "Food & Drinks", "Books", "Places & Culture"
+           Valid colors: "bg-aqua", "bg-glacier", "bg-periwinkle"
+           -------------------------------------------------------------------- */
+        const FAVOURITES = [];
+
+        /* --------------------------------------------------------------------
+           2. APP INITIALIZATION
+           -------------------------------------------------------------------- */
+        const VALID_TABS = ["about", "projects", "experience", "skills", "favourites", "comments"];
+        let sealTabOffset = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initRotatingSeal();
+            initTabs();
+            initTypingEffect();
+            initAccordions();
+            renderFavourites("All");
+            initFilterBar("favFilters", renderFavourites);
         });
+
+        /* Scroll-Reactive & Tab-Reactive Circular Seal */
+        function updateSealRotation() {
+            const sealText = document.getElementById("sealText");
+            if (!sealText) return;
+            const angle = -(window.scrollY * 0.45) + sealTabOffset;
+            sealText.style.transform = `rotate(${angle}deg)`;
+        }
+
+        function initRotatingSeal() {
+            let ticking = false;
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        updateSealRotation();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+            updateSealRotation();
+        }
+
+        /* Tabbed Navigation with Hash Sync & Keyboard Arrow Support */
+        function initTabs() {
+            const tablist = document.getElementById("portfolioTablist");
+            const tabButtons = Array.from(tablist.querySelectorAll('[role="tab"]'));
+            const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+            const brandLink = document.getElementById("brandHomeLink");
+
+            function activateTab(tabName, { updateHash = true, scrollTop = true, focusTab = false, spinSeal = true } = {}) {
+                const target = VALID_TABS.includes(tabName) ? tabName : "about";
+
+                tabButtons.forEach((btn) => {
+                    const isSelected = btn.dataset.tab === target;
+                    btn.setAttribute("aria-selected", String(isSelected));
+                    btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+                    if (isSelected) {
+                        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                        if (focusTab) btn.focus();
+                    }
+                });
+
+                tabPanels.forEach((panel) => {
+                    const isActive = panel.id === `panel-${target}`;
+                    panel.hidden = !isActive;
+                    panel.classList.toggle("is-active", isActive);
+                });
+
+                if (spinSeal) {
+                    sealTabOffset -= 45;
+                    updateSealRotation();
+                }
+
+                if (updateHash && window.location.hash !== `#${target}`) {
+                    history.pushState(null, "", `#${target}`);
+                }
+
+                if (scrollTop) {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            }
+
+            // Tab button clicks
+            tabButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activateTab(btn.dataset.tab);
+                });
+            });
+
+            // Brand click returns to About tab
+            if (brandLink) {
+                brandLink.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    activateTab("about");
+                });
+            }
+
+            // Quick-jump buttons inside About tab
+            document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activateTab(btn.dataset.jumpTab);
+                });
+            });
+
+            // Keyboard arrow-key navigation (Left, Right, Home, End)
+            tablist.addEventListener("keydown", (e) => {
+                const currentIdx = tabButtons.indexOf(document.activeElement);
+                if (currentIdx === -1) return;
+
+                let nextIdx = null;
+                if (e.key === "ArrowRight") nextIdx = (currentIdx + 1) % tabButtons.length;
+                else if (e.key === "ArrowLeft") nextIdx = (currentIdx - 1 + tabButtons.length) % tabButtons.length;
+                else if (e.key === "Home") nextIdx = 0;
+                else if (e.key === "End") nextIdx = tabButtons.length - 1;
+
+                if (nextIdx !== null) {
+                    e.preventDefault();
+                    activateTab(tabButtons[nextIdx].dataset.tab, { focusTab: true });
+                }
+            });
+
+            // Sync with browser Back / Forward & direct hash links
+            window.addEventListener("hashchange", () => {
+                const hashTab = window.location.hash.replace("#", "");
+                activateTab(hashTab, { updateHash: false });
+            });
+
+            // Initial load from URL hash (defaults to "about")
+            const initialHash = window.location.hash.replace("#", "");
+            activateTab(initialHash || "about", { updateHash: false, scrollTop: false, spinSeal: false });
+        }
+
+        /* Lightweight Zero-Dependency Typing Effect */
+        function initTypingEffect() {
+            const el = document.getElementById("typedText");
+            if (!el) return;
+
+            const phrases = ["Kim Lizette Salinas", "Senior AI Engineer"];
+            let phraseIdx = 0;
+            let charIdx = phrases[0].length;
+            let isDeleting = true;
+
+            function tick() {
+                const current = phrases[phraseIdx];
+                if (isDeleting) {
+                    charIdx--;
+                    el.textContent = current.substring(0, charIdx);
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        setTimeout(tick, 350);
+                        return;
+                    }
+                    setTimeout(tick, 32);
+                } else {
+                    charIdx++;
+                    el.textContent = current.substring(0, charIdx);
+                    if (charIdx === current.length) {
+                        isDeleting = true;
+                        setTimeout(tick, 2400);
+                        return;
+                    }
+                    setTimeout(tick, 58);
+                }
+            }
+
+            setTimeout(tick, 2200);
+        }
+
+        /* Interactive Experience Accordion */
+        function initAccordions() {
+            const cards = document.querySelectorAll("#experienceAccordion .accordion-card");
+            cards.forEach((card) => {
+                const btn = card.querySelector(".accordion-trigger");
+                btn.addEventListener("click", () => {
+                    const willOpen = !card.classList.contains("is-open");
+                    card.classList.toggle("is-open", willOpen);
+                    btn.setAttribute("aria-expanded", String(willOpen));
+                });
+            });
+        }
+
+        /* Generic Filter Pill Bar Handler */
+        function initFilterBar(containerId, renderFn) {
+            const bar = document.getElementById(containerId);
+            if (!bar) return;
+
+            const staticCategories = Array.from(
+                document.querySelectorAll('#favouritesGrid .fav-card[data-static-fav="true"]')
+            ).map((el) => el.dataset.category);
+            const categories = [...new Set([...staticCategories, ...FAVOURITES.map((item) => item.category)])];
+            if (categories.length <= 1) {
+                bar.hidden = true;
+                return;
+            }
+
+            bar.hidden = false;
+            bar.innerHTML = ["All", ...categories].map((cat, idx) => `
+                <button class="filter-pill${idx === 0 ? " active" : ""}" data-category="${cat}" type="button">${cat}</button>
+            `).join("");
+
+            bar.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-pill");
+                if (!btn) return;
+
+                bar.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+                btn.classList.add("active");
+                renderFn(btn.dataset.category);
+            });
+        }
+
+        /* Render Favourites Cards (preserves static widget cards like Goodreads) */
+        function renderFavourites(category) {
+            const grid = document.getElementById("favouritesGrid");
+            if (!grid) return;
+
+            grid.querySelectorAll('.fav-card[data-static-fav="true"]').forEach((card) => {
+                card.hidden = category !== "All" && card.dataset.category !== category;
+            });
+
+            grid.querySelectorAll('.fav-card:not([data-static-fav="true"])').forEach((card) => card.remove());
+
+            const items = category === "All"
+                ? FAVOURITES
+                : FAVOURITES.filter((item) => item.category === category);
+
+            const dynamicHtml = items.map((item) => `
+                <article class="neo-card neo-card-interactive fav-card" data-category="${item.category}">
+                    <div class="fav-top ${item.color}">
+                        <span>${item.category}</span>
+                        <i class="bi ${item.icon}"></i>
+                    </div>
+                    <div class="fav-body">
+                        <h3 class="fav-title">${item.title}</h3>
+                        <p class="project-meta" style="margin-bottom: 0.65rem;">${item.subtitle}</p>
+                        <p class="fav-note">${item.note}</p>
+                        <div class="fav-footer">
+                            <span class="tag-pill">${item.tag}</span>
+                            ${item.linkUrl
+                                ? `<a href="${item.linkUrl}" target="_blank" rel="noopener noreferrer" class="fav-link">${item.linkText} <i class="bi bi-arrow-up-right"></i></a>`
+                                : ""}
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+
+            if (dynamicHtml) {
+                grid.insertAdjacentHTML("beforeend", dynamicHtml);
+            }
+        }
     </script>
 </body>
 
